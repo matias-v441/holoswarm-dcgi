@@ -1,0 +1,24 @@
+
+x-mrs-base: &mrs_base
+  image: matbii/mrs-holoswarm:${HOLOSWARM_TAG}
+  ipc: host
+  privileged: true
+  working_dir: /etc/docker/holoswarm
+  volumes:
+    - ../../config:/etc/docker/holoswarm/config/public:ro
+  environment:
+    USE_SIM_TIME: ${USE_SIM_TIME}
+    RMW_IMPLEMENTATION: ${RMW_IMPLEMENTATION}
+    ROS_DOMAIN_ID: ${ROS_DOMAIN_ID}
+  network_mode: host
+
+services:
+
+  bridge:
+    <<: *mrs_base
+    command: bash -c "zenoh-bridge-ros2dds"
+
+  simulator: 
+    <<: *mrs_base
+    command: bash -c "ros2 launch mrs_multirotor_simulator multirotor_simulator.launch.py
+      custom_config:=config/public/simulator.yaml"
