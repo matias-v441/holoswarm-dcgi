@@ -5,7 +5,7 @@ x-mrs-base: &mrs_base
   privileged: true
   working_dir: /etc/docker/holoswarm
   volumes:
-    - ../../config:/etc/docker/holoswarm/config/public:ro
+    - ${PUBLIC_CONFIG_DIR}:/etc/docker/holoswarm/config/public:ro
   environment: 
     UAV_NAME: ${UAV_NAME}
     UAV_TYPE: ${UAV_TYPE}
